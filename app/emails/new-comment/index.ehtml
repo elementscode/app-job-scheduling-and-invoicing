@@ -23,7 +23,7 @@ import "./style.css";
       <p><a href={jobUrl}>View the job and reply</a></p>
 
       <div class="email-footer">
-        <p>Greenline Lawn Care</p>
+        <p>Job Scheduling and Invoicing</p>
       </div>
     </div>
   </body>

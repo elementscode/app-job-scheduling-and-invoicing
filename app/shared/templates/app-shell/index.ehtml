@@ -14,12 +14,12 @@ function onSignOut() {
       <div class="app-shell-bar row">
         <a class="app-shell-brand row" href="/">
           <span class="app-shell-mark">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 20c0-8 5-14 15-15-1 10-7 15-15 15z"/>
-              <path d="M5 20l7-7"/>
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+              <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
           </span>
-          Greenline
+          Job Scheduling and Invoicing
         </a>
 
         <nav class="app-shell-nav cluster" e:if={session.get("role") === "company"}>

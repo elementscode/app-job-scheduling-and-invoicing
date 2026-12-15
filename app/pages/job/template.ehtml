@@ -116,7 +116,7 @@ function onComplete(job: Job, action: Action) {
   private action: Action = { busy: false, error: "" },
 )>
   <head>
-    <title>{jobs.get(jobId)?.serviceName ?? "Job"} · Greenline Lawn Care</title>
+    <title>{jobs.get(jobId)?.serviceName ?? "Job"} · Job Scheduling and Invoicing</title>
     <meta name="description" content="Job details and conversation.">
   </head>
   <body>
@@ -190,7 +190,7 @@ function onComplete(job: Job, action: Action) {
               <div>
                 <div class="thread-meta row is-baseline">
                   <span class="thread-author">{c.authorName}</span>
-                  <Badge variant="accent" e:if={c.authorRole === "company"}>Greenline</Badge>
+                  <Badge variant="accent" e:if={c.authorRole === "company"}>Crew</Badge>
                   <span class="thread-time">{stamp(c.createdAt)}</span>
                 </div>
                 <p class="thread-body">{c.body}</p>

@@ -22,7 +22,7 @@ function owed(jobs: LiveView<Job>): Job[] {
 
 <html lang="en" class="page-my-jobs" (jobs: LiveView<Job>)>
   <head>
-    <title>My jobs · Greenline Lawn Care</title>
+    <title>My jobs · Job Scheduling and Invoicing</title>
     <meta name="description" content="Your lawn care jobs.">
   </head>
   <body>

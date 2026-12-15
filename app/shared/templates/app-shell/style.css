@@ -29,9 +29,7 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 
 .app-shell-nav {

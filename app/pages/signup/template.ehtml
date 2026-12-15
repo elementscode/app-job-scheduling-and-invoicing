@@ -35,7 +35,7 @@ function onSubmit(state: State) {
   },
 )>
   <head>
-    <title>Create an account · Greenline Lawn Care</title>
+    <title>Create an account · Job Scheduling and Invoicing</title>
     <meta name="description" content="Create a customer account to book lawn care.">
   </head>
   <body>
@@ -48,7 +48,7 @@ function onSubmit(state: State) {
               <path d="M5 20l7-7"/>
             </svg>
           </span>
-          Greenline Lawn Care
+          Job Scheduling and Invoicing
         </a>
 
         <Card class="auth-card">

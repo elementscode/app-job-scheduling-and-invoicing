@@ -1,101 +1,33 @@
-![Job scheduling, invoices and card payments, built by Claude Code on Elements: a completed leaf cleanup job awaiting payment, with its details, a live comment thread and a progress timeline.](https://elements.dev/demos/01a0d596-ae17-7da9-adaa-b3bbfdf1185d/poster?v=66e44c607751)
+![Job Scheduling and Invoicing: The scheduled jobs grouped by work day, with the totals for booked ahead, awaiting payment and collected.](.github/job-scheduling-and-invoicing.png)
 
-# Build your own job scheduling and invoicing app
+# Job Scheduling and Invoicing
 
-This repo is a finished job scheduling and invoicing app, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source job scheduling and invoicing app for a lawn care business, with customer bookings, a queue of scheduled jobs, comment threads and invoices paid by card. Use the job scheduling and invoicing app as it is, or ask an AI agent such as Claude Code for each change your business needs.
 
-Customer booking, a crew job queue, comment threads that update live, invoices by email, and card payments. The [demo page](https://elements.dev/demos/01a0d596-ae17-7da9-adaa-b3bbfdf1185d) has the prompt that built this app. The source is MIT licensed.
+**[Run the job scheduling and invoicing app on your machine](https://elements.dev/apps/job-scheduling-and-invoicing)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Online booking.** A customer picks a service, a weekday and a start time inside business hours, and adds notes about the property. The booking lands in the company's queue.
+- **Job queue.** The company sees every scheduled job grouped by work day, soonest first, with the amount booked ahead at the top of the page.
+- **Complete and invoice.** A crew member marks a job complete and confirms. The customer gets an invoice by email at the service's price.
+- **Card payments.** The customer pays the invoice by card on Stripe Checkout. The job moves to Paid when the payment is confirmed.
+- **Comments.** The customer and the crew write to each other on the job. The other side gets an email for each comment.
+- **Payment totals.** The company page shows the amount booked ahead, the amount awaiting payment and the amount collected. The Completed tab filters jobs by paid and unpaid.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the job scheduling and invoicing app with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=greenline&scaffold=demo-greenline" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This job scheduling and invoicing app is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Jobs and comments update on every open page when the customer or the crew changes them.
+- **Sign-in and sessions.** Customer accounts and company accounts, with each page showing only the jobs the signed-in person may see.
+- **Jobs.** A background job sends each invoice, and another sends each comment email.
+- **Email.** The invoice email with its payment link, and the new comment email.
+- **RPC functions.** The browser calls server functions directly to book a job, mark it complete and send an invoice.
+- **Migrations.** SQL files define the tables and the sample data, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=greenline&scaffold=demo-greenline" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create greenline -scaffold=elementscode/demo-greenline
-cd greenline
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-greenline -scaffold=elementscode/demo-greenline
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## Payments
-
-Without a Stripe key, invoices are paid through the built-in test checkout: the Pay button opens a page in the app that shows the invoice and records the payment the same way a real one is recorded, so the paid status and live updates all work. No card is charged.
-
-For real Stripe Checkout, create a free sandbox at [dashboard.stripe.com/register](https://dashboard.stripe.com/register), copy the secret key from Developers, API keys, and add it to `config/env/development.env`:
-
-```text
-STRIPE_SECRET_KEY=<your sandbox secret key>
-```
-
-Production requires the key: the build fails without it and the app refuses to start with it empty. In production the app registers its own Stripe webhook endpoint the first time a customer starts a checkout, so there is nothing else to set up.
-
-## How it's built
-
-Greenline needed customer booking, a crew queue that stays current, comment threads on each job, invoices by email when work is done, and card payments that mark a job paid. Each of those is a part of Elements, so the agent spent its 14 minutes on the lawn care business itself.
-
-- **Live jobs.** Jobs are a LiveTable that the crew's queue, each customer's list and each job page all watch. Bookings, completions and payments reach every open page as they happen, so a new booking lands in the crew's queue and a payment shows on the customer's page live.
-
-- **Live comment threads.** Comments are a LiveTable opened per job. A comment appears for the crew and the customer at once, carries its author from the session, and schedules an email to the other side.
-
-- **Booking and crew actions as function calls.** The booking form and the crew's complete and invoice buttons call `@rpc` functions, with types checked from the page to the database.
-
-- **Invoices from background jobs.** Completing a job schedules its invoice in the same transaction, so every finished job has its invoice on the way. The job prices it from the service and emails the customer a payment link.
-
-- **Card payments.** Checkout charges exactly what the invoice says. The return page and the webhook both mark the job paid, and the payment is recorded once, whichever arrives first.
-
-- **Data from SQL files.** Two migrations define the business and seed a crew account, two customers, three services, and jobs in every status from scheduled to paid, with comment threads.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

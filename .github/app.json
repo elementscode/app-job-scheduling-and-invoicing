@@ -1,0 +1,86 @@
+{
+  "app": "greenline",
+  "slug": "job-scheduling-and-invoicing",
+  "name": "Job Scheduling and Invoicing",
+  "kind": "job scheduling and invoicing app",
+  "lede": "An open source job scheduling and invoicing app for a lawn care business, with customer bookings, a queue of scheduled jobs, comment threads and invoices paid by card. You customize the job scheduling and invoicing app with your AI agent as your business needs change.",
+  "features": [
+    {
+      "title": "Online booking",
+      "text": "A customer picks a service, a weekday and a start time inside business hours, and adds notes about the property. The booking lands in the company's queue."
+    },
+    {
+      "title": "Job queue",
+      "text": "The company sees every scheduled job grouped by work day, soonest first, with the amount booked ahead at the top of the page."
+    },
+    {
+      "title": "Complete and invoice",
+      "text": "A crew member marks a job complete and confirms. The customer gets an invoice by email at the service's price."
+    },
+    {
+      "title": "Card payments",
+      "text": "The customer pays the invoice by card on Stripe Checkout. The job moves to Paid when the payment is confirmed."
+    },
+    {
+      "title": "Comments",
+      "text": "The customer and the crew write to each other on the job. The other side gets an email for each comment."
+    },
+    {
+      "title": "Payment totals",
+      "text": "The company page shows the amount booked ahead, the amount awaiting payment and the amount collected. The Completed tab filters jobs by paid and unpaid."
+    }
+  ],
+  "shots": [
+    {
+      "key": "queue",
+      "label": "Queue",
+      "text": "The scheduled jobs grouped by work day, with the totals for booked ahead, awaiting payment and collected."
+    },
+    {
+      "key": "completed",
+      "label": "Completed",
+      "text": "Finished jobs with their payment status, and a filter for all, unpaid and paid jobs."
+    },
+    {
+      "key": "job",
+      "label": "Invoiced job",
+      "text": "A job awaiting payment, with its details, the comments between customer and crew, and the progress from scheduled to paid."
+    },
+    {
+      "key": "hedge",
+      "label": "Send invoice",
+      "text": "A completed job with the button that sends the invoice to the customer."
+    }
+  ],
+  "requests": [
+    "Add a recurring job option, so a customer can book mowing every week.",
+    "Send the customer a text message the evening before each scheduled job.",
+    "Let me assign each job to a crew member, and show each crew member only their own jobs."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Jobs and comments update on every open page when the customer or the crew changes them."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Customer accounts and company accounts, with each page showing only the jobs the signed-in person may see."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends each invoice, and another sends each comment email."
+    },
+    {
+      "title": "Email",
+      "text": "The invoice email with its payment link, and the new comment email."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to book a job, mark it complete and send an invoice."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample data, and the build applies each file."
+    }
+  ]
+}

@@ -76,7 +76,7 @@ function booked(jobs: LiveView<Job>): number {
   private filter: { value: Filter } = { value: "all" as Filter },
 )>
   <head>
-    <title>{tab === "queue" ? "Queue" : "Completed"} · Greenline Lawn Care</title>
+    <title>{tab === "queue" ? "Queue" : "Completed"} · Job Scheduling and Invoicing</title>
     <meta name="description" content="Scheduled and completed jobs.">
   </head>
   <body>

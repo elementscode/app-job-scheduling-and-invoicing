@@ -75,7 +75,7 @@ function onSubmit(state: State) {
   },
 )>
   <head>
-    <title>Book a job · Greenline Lawn Care</title>
+    <title>Book a job · Job Scheduling and Invoicing</title>
     <meta name="description" content="Book lawn care service.">
   </head>
   <body>

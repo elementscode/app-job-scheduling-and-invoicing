@@ -7,7 +7,7 @@ const EVENTS = [
   "checkout.session.async_payment_succeeded",
 ] as const;
 
-const DESCRIPTION = "Registered by Greenline";
+const DESCRIPTION = "Registered by Job Scheduling and Invoicing";
 
 let ensured = "";
 

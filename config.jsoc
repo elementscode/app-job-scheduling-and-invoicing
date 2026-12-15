@@ -35,7 +35,7 @@
     address: env("ADDRESS", "127.0.0.1"),
   },
   database: {
-    name: "greenline",
+    name: "job_scheduling_and_invoicing",
     host: env("DB_HOST", "127.0.0.1"),
     port: env("DB_PORT", 5433),
     user: env("DB_USER", "postgres"),
@@ -44,7 +44,7 @@
   },
   email: {
     live: env<boolean>("EMAIL_LIVE", false),
-    from: "Greenline Lawn Care <hello@greenline.test>",
+    from: "Job Scheduling and Invoicing <hello@greenline.test>",
     host: env("SMTP_HOST"),
     port: env<number>("SMTP_PORT", 587),
     user: env("SMTP_USER"),
@@ -57,7 +57,7 @@
 
   /** @browser */
   public: {
-    businessName: "Greenline Lawn Care",
+    businessName: "Job Scheduling and Invoicing",
     // Business hours and every displayed time are in the business's zone,
     // whatever zone the viewer's device is in.
     timeZone: "America/Chicago",

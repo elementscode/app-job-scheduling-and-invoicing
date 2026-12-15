@@ -1,0 +1,58 @@
+{
+  "base": "http://localhost:4123",
+  "out": "/Users/cmather/elements/projects/demos/_shots/job-scheduling-and-invoicing",
+  "debugPort": 9423,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[type=email]",
+      "text": "crew@greenline.test"
+    },
+    {
+      "type": "input[type=password]",
+      "text": "greenline1"
+    },
+    {
+      "click": "button[type=submit]",
+      "settle": 2000
+    },
+    {
+      "goto": "/queue",
+      "settle": 2000
+    },
+    {
+      "shot": "queue"
+    },
+    {
+      "goto": "/completed",
+      "settle": 2000
+    },
+    {
+      "shot": "completed"
+    },
+    {
+      "goto": "/completed",
+      "settle": 1500
+    },
+    {
+      "eval": "location.href = [...document.querySelectorAll('a.job-row')].find(a => a.textContent.includes('Leaf cleanup')).href",
+      "settle": 2500
+    },
+    {
+      "shot": "job"
+    },
+    {
+      "goto": "/completed",
+      "settle": 1500
+    },
+    {
+      "eval": "location.href = [...document.querySelectorAll('a.job-row')].find(a => a.textContent.includes('Hedge trimming')).href",
+      "settle": 2500
+    },
+    {
+      "shot": "hedge"
+    }
+  ]
+}

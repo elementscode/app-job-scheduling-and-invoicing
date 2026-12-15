@@ -28,7 +28,7 @@ function onSubmit(form: SigninForm, next: string) {
   private form: SigninForm = { email: "", password: "", error: "" },
 )>
   <head>
-    <title>Sign in · Greenline Lawn Care</title>
+    <title>Sign in · Job Scheduling and Invoicing</title>
     <meta name="description" content="Sign in to book and manage your lawn care jobs.">
   </head>
   <body>
@@ -41,7 +41,7 @@ function onSubmit(form: SigninForm, next: string) {
               <path d="M5 20l7-7"/>
             </svg>
           </span>
-          Greenline Lawn Care
+          Job Scheduling and Invoicing
         </a>
 
         <Card class="auth-card">

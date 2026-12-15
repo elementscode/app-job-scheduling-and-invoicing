@@ -27,7 +27,7 @@ function onPay(job: Job, state: { busy: boolean; error: string }) {
   private state: { busy: boolean; error: string } = { busy: false, error: "" },
 )>
   <head>
-    <title>Pay invoice · Greenline Lawn Care</title>
+    <title>Pay invoice · Job Scheduling and Invoicing</title>
     <meta name="description" content="Pay your lawn care invoice.">
   </head>
   <body>
