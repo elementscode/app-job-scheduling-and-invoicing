@@ -44,7 +44,7 @@
   },
   email: {
     live: env<boolean>("EMAIL_LIVE", false),
-    from: "Job Scheduling and Invoicing <hello@greenline.test>",
+    from: "Job Scheduling and Invoicing <hello@example.com>",
     host: env("SMTP_HOST"),
     port: env<number>("SMTP_PORT", 587),
     user: env("SMTP_USER"),

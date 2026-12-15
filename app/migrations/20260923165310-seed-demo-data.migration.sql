@@ -1,6 +1,6 @@
 -- seed demo data
 --
--- Demo accounts, all with the password "greenline1". Remove this file before
+-- Demo accounts, all with the password "demo1". Remove this file before
 -- the first production deploy.
 
 do $$
@@ -19,15 +19,15 @@ declare
   oldestDay date;
 begin
   insert into users (email, name, passwordHash, role)
-       values ('crew@greenline.test', 'Greenline Crew', crypt('greenline1', genSalt('bf', 12)), 'company')
+       values ('crew@example.com', 'Fieldstone Crew', crypt('demo1', genSalt('bf', 12)), 'company')
     returning id into company;
 
   insert into users (email, name, address, passwordHash, role)
-       values ('maria@example.com', 'Maria Alvarez', '412 Elm Street, Evanston, IL', crypt('greenline1', genSalt('bf', 12)), 'customer')
+       values ('maria@example.com', 'Maria Alvarez', '412 Elm Street, Evanston, IL', crypt('demo1', genSalt('bf', 12)), 'customer')
     returning id into maria;
 
   insert into users (email, name, address, passwordHash, role)
-       values ('dev@example.com', 'Dev Patel', '88 Maple Avenue, Oak Park, IL', crypt('greenline1', genSalt('bf', 12)), 'customer')
+       values ('dev@example.com', 'Dev Patel', '88 Maple Avenue, Oak Park, IL', crypt('demo1', genSalt('bf', 12)), 'customer')
     returning id into dev;
 
   insert into services (name, blurb, priceCents, durationMinutes)
@@ -92,7 +92,7 @@ begin
     from jobs j where j.status = 'invoiced';
 
   insert into comments (jobId, authorId, authorName, authorRole, body, createdAt)
-  select j.id, company, 'Greenline Crew', 'company', 'No problem, we will take care of those too.', j.scheduledAt - interval '20 hours'
+  select j.id, company, 'Fieldstone Crew', 'company', 'No problem, we will take care of those too.', j.scheduledAt - interval '20 hours'
     from jobs j where j.status = 'invoiced';
 end;
 $$;

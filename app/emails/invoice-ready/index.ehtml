@@ -40,7 +40,7 @@ import "./style.css";
       <p><a class="pay" href={payUrl}>Pay {amount} by card</a></p>
 
       <div class="email-footer">
-        <p>Job Scheduling and Invoicing · Thanks for your business.</p>
+        <p>Fieldstone Lawn Care · Thanks for your business.</p>
       </div>
     </div>
   </body>

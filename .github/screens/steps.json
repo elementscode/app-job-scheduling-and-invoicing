@@ -1,18 +1,17 @@
 {
-  "base": "http://localhost:4123",
-  "out": "/Users/cmather/elements/projects/demos/_shots/job-scheduling-and-invoicing",
-  "debugPort": 9423,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
     },
     {
       "type": "input[type=email]",
-      "text": "crew@greenline.test"
+      "text": "crew@example.com"
     },
     {
       "type": "input[type=password]",
-      "text": "greenline1"
+      "text": "demo1"
     },
     {
       "click": "button[type=submit]",
